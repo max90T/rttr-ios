@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="branding/app-icon-ios.png" width="140" alt="RttR for iOS/iPadOS App Icon">
+  <img src="branding/app-icon-ios.png" width="220" alt="RttR for iOS/iPadOS App Icon">
 </p>
 
 <h1 align="center">Return To The Roots for iOS &amp; iPadOS</h1>
