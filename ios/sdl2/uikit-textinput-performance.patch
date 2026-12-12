@@ -1,0 +1,156 @@
+Disable UIKit spell checking, smart quotes/dashes, inline predictions, Writing Tools, and the
+input assistant shortcut bar on SDL's hidden text field, skip redundant view.frame writes,
+gate first responder on explicit showKeyboard requests, and avoid stealing first responder
+when an app-owned UIKit text field is active.
+
+--- a/src/video/uikit/SDL_uikitviewcontroller.m
++++ b/src/video/uikit/SDL_uikitviewcontroller.m
+@@ -79,7 +79,16 @@
+ }
+ #endif
+ 
++@interface SDLUITextField ()
++@property (nonatomic, assign) BOOL allowFirstResponder;
++@end
++
+ @implementation SDLUITextField : UITextField
++- (BOOL)canBecomeFirstResponder
++{
++	return self.allowFirstResponder && [super canBecomeFirstResponder];
++}
++
+ - (BOOL)canPerformAction:(SEL)action withSender:(id)sender
+ {
+ 	if (action == @selector(paste:)) {
+@@ -344,11 +353,28 @@
+     /* set UITextInputTrait properties, mostly to defaults */
+     textField.autocapitalizationType = UITextAutocapitalizationTypeNone;
+     textField.autocorrectionType = UITextAutocorrectionTypeNo;
++    textField.spellCheckingType = UITextSpellCheckingTypeNo;
++    textField.smartQuotesType = UITextSmartQuotesTypeNo;
++    textField.smartDashesType = UITextSmartDashesTypeNo;
++    textField.smartInsertDeleteType = UITextSmartInsertDeleteTypeNo;
++    if (@available(iOS 17.0, *)) {
++        textField.inlinePredictionType = UITextInlinePredictionTypeNo;
++    }
++#ifdef __IPHONE_18_0
++    if (@available(iOS 18.0, *)) {
++        textField.writingToolsBehavior = UIWritingToolsBehaviorNone;
++    }
++#endif
++#if !TARGET_OS_TV
++    textField.inputAssistantItem.leadingBarButtonGroups = @[];
++    textField.inputAssistantItem.trailingBarButtonGroups = @[];
++#endif
+     textField.enablesReturnKeyAutomatically = NO;
+     textField.keyboardAppearance = UIKeyboardAppearanceDefault;
+     textField.keyboardType = UIKeyboardTypeDefault;
+     textField.returnKeyType = UIReturnKeyDefault;
+     textField.secureTextEntry = NO;
++    textField.allowFirstResponder = NO;
+ 
+     textField.hidden = YES;
+     keyboardVisible = NO;
+@@ -372,7 +399,7 @@
+                    name:UIKeyboardDidHideNotification
+                  object:nil];
+ #endif
+-    [center addObserver:self selector:@selector(textFieldTextDidChange:) name:UITextFieldTextDidChangeNotification object:nil];
++    [center addObserver:self selector:@selector(textFieldTextDidChange:) name:UITextFieldTextDidChangeNotification object:textField];
+ }
+ 
+ - (NSArray *)keyCommands
+@@ -452,12 +479,13 @@
+ /* reveal onscreen virtual keyboard */
+ - (void)showKeyboard
+ {
+-    if (keyboardVisible) {
++    textField.allowFirstResponder = YES;
++    if (keyboardVisible && [textField isFirstResponder]) {
+         return;
+     }
+ 
+     keyboardVisible = YES;
+-    if (textField.window) {
++    if (textField.window && ![textField isFirstResponder]) {
+         showingKeyboard = YES;
+         [textField becomeFirstResponder];
+     }
+@@ -466,17 +494,32 @@
+ /* hide onscreen virtual keyboard */
+ - (void)hideKeyboard
+ {
+-    if (!keyboardVisible) {
++    textField.allowFirstResponder = NO;
++    if (!keyboardVisible && ![textField isFirstResponder]) {
+         return;
+     }
+ 
+     keyboardVisible = NO;
+-    if (textField.window) {
++    if (textField.window && [textField isFirstResponder]) {
+         hidingKeyboard = YES;
+         [textField resignFirstResponder];
+     }
++    [self setKeyboardHeight:0];
+ }
+ 
++static BOOL SDL_HasNonSDLFirstResponder(UIView *root, UIView *sdlField)
++{
++    for (UIView *subview in root.subviews) {
++        if (subview != sdlField && [subview isFirstResponder]) {
++            return YES;
++        }
++        if (SDL_HasNonSDLFirstResponder(subview, sdlField)) {
++            return YES;
++        }
++    }
++    return NO;
++}
++
+ - (void)keyboardWillShow:(NSNotification *)notification
+ {
+     BOOL shouldStartTextInput = NO;
+@@ -484,6 +527,18 @@
+     CGRect kbrect;
+ #endif
+ 
++    if (SDL_HasNonSDLFirstResponder(self.view, textField)) {
++        return;
++    }
++
++    if (!textField.allowFirstResponder) {
++        if ([textField isFirstResponder]) {
++            hidingKeyboard = YES;
++            [textField resignFirstResponder];
++        }
++        return;
++    }
++
+     if (!SDL_IsTextInputActive() && !hidingKeyboard && !rotatingOrientation) {
+         shouldStartTextInput = YES;
+     }
+@@ -518,6 +573,12 @@
+     }
+ 
+     hidingKeyboard = YES;
++    if (!showingKeyboard && !rotatingOrientation) {
++        textField.allowFirstResponder = NO;
++        if ([textField isFirstResponder]) {
++            [textField resignFirstResponder];
++        }
++    }
+     [self setKeyboardHeight:0];
+ 
+     if (shouldStopTextInput) {
+@@ -594,7 +655,9 @@
+     frame.origin.x += offset.x;
+     frame.origin.y += offset.y;
+ 
+-    self.view.frame = frame;
++    if (!CGRectEqualToRect(self.view.frame, frame)) {
++        self.view.frame = frame;
++    }
+ }
+ 
+ - (void)setKeyboardHeight:(int)height

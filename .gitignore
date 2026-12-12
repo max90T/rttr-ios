@@ -1,0 +1,21 @@
+# Upstream s25client clone
+/s25client/
+
+# Build outputs and built dependencies
+/build/
+/deps/
+/Testing/
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+
+# macOS
+.DS_Store
+
+# Original Settlers II game files (copyrighted, never commit)
+/GAMEFILES/
+/S2/
+*.exe
+*.zip

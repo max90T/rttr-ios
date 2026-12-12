@@ -1,0 +1,649 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		5041C4573090B2DA00403058 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5041C4413090B2DA00403058 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5041C4483090B2DA00403058;
+			remoteInfo = RttR;
+		};
+		5041C4613090B2DA00403058 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5041C4413090B2DA00403058 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5041C4483090B2DA00403058;
+			remoteInfo = RttR;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		5041C4493090B2DA00403058 /* RttR.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RttR.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5041C4563090B2DA00403058 /* RttRTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RttRTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5041C4603090B2DA00403058 /* RttRUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RttRUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5041C4713090B2DA00403058 /* RttRApp.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = RttRApp.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		500A8DC83092680000D277EB /* Exceptions for "RttR" folder in "RttR" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 5041C4483090B2DA00403058 /* RttR */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5041C44B3090B2DA00403058 /* RttR */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				500A8DC83092680000D277EB /* Exceptions for "RttR" folder in "RttR" target */,
+			);
+			path = RttR;
+			sourceTree = "<group>";
+		};
+		5041C4593090B2DA00403058 /* RttRTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RttRTests;
+			sourceTree = "<group>";
+		};
+		5041C4633090B2DA00403058 /* RttRUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RttRUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5041C4463090B2DA00403058 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		5041C4533090B2DA00403058 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		5041C45D3090B2DA00403058 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5041C4403090B2DA00403058 = {
+			isa = PBXGroup;
+			children = (
+				5041C44B3090B2DA00403058 /* RttR */,
+				5041C4593090B2DA00403058 /* RttRTests */,
+				5041C4633090B2DA00403058 /* RttRUITests */,
+				5041C4743090B2DA00403058 /* ios */,
+				5041C44A3090B2DA00403058 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5041C44A3090B2DA00403058 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5041C4493090B2DA00403058 /* RttR.app */,
+				5041C4563090B2DA00403058 /* RttRTests.xctest */,
+				5041C4603090B2DA00403058 /* RttRUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5041C4743090B2DA00403058 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				5041C4713090B2DA00403058 /* RttRApp.xcconfig */,
+			);
+			path = ios;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5041C4483090B2DA00403058 /* RttR */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5041C4683090B2DA00403058 /* Build configuration list for PBXNativeTarget "RttR" */;
+			buildPhases = (
+				5041C4723090B2DA00403058 /* Build RttR (CMake) */,
+				5041C4453090B2DA00403058 /* Sources */,
+				5041C4463090B2DA00403058 /* Frameworks */,
+				5041C4473090B2DA00403058 /* Resources */,
+				5041C4733090B2DA00403058 /* Copy RttR data */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				5041C44B3090B2DA00403058 /* RttR */,
+			);
+			name = RttR;
+			productName = RttR;
+			productReference = 5041C4493090B2DA00403058 /* RttR.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5041C4553090B2DA00403058 /* RttRTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5041C46B3090B2DA00403058 /* Build configuration list for PBXNativeTarget "RttRTests" */;
+			buildPhases = (
+				5041C4523090B2DA00403058 /* Sources */,
+				5041C4533090B2DA00403058 /* Frameworks */,
+				5041C4543090B2DA00403058 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5041C4583090B2DA00403058 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5041C4593090B2DA00403058 /* RttRTests */,
+			);
+			name = RttRTests;
+			productName = RttRTests;
+			productReference = 5041C4563090B2DA00403058 /* RttRTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5041C45F3090B2DA00403058 /* RttRUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5041C46E3090B2DA00403058 /* Build configuration list for PBXNativeTarget "RttRUITests" */;
+			buildPhases = (
+				5041C45C3090B2DA00403058 /* Sources */,
+				5041C45D3090B2DA00403058 /* Frameworks */,
+				5041C45E3090B2DA00403058 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5041C4623090B2DA00403058 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5041C4633090B2DA00403058 /* RttRUITests */,
+			);
+			name = RttRUITests;
+			productName = RttRUITests;
+			productReference = 5041C4603090B2DA00403058 /* RttRUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5041C4413090B2DA00403058 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					5041C4483090B2DA00403058 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					5041C4553090B2DA00403058 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 5041C4483090B2DA00403058;
+					};
+					5041C45F3090B2DA00403058 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 5041C4483090B2DA00403058;
+					};
+				};
+			};
+			buildConfigurationList = 5041C4443090B2DA00403058 /* Build configuration list for PBXProject "RttR" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				de,
+				"en-GB",
+				fr,
+				es,
+				it,
+				pt,
+				"pt-BR",
+				nl,
+				pl,
+				cs,
+				sk,
+				sl,
+				hu,
+				fi,
+				sv,
+				nb,
+				et,
+				ru,
+				tr,
+				he,
+				"zh-Hans",
+				ko,
+				lt,
+				ka,
+				lo,
+				nds,
+				la,
+			);
+			mainGroup = 5041C4403090B2DA00403058;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5041C44A3090B2DA00403058 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5041C4483090B2DA00403058 /* RttR */,
+				5041C4553090B2DA00403058 /* RttRTests */,
+				5041C45F3090B2DA00403058 /* RttRUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5041C4473090B2DA00403058 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		5041C4543090B2DA00403058 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		5041C45E3090B2DA00403058 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5041C4723090B2DA00403058 /* Build RttR (CMake) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			name = "Build RttR (CMake)";
+			shellPath = /bin/bash;
+			shellScript = (
+				"\"$PROJECT_DIR/ios/xcode-build-rttr.sh\"",
+				"",
+			);
+			showEnvVarsInLog = 0;
+		};
+		5041C4733090B2DA00403058 /* Copy RttR data */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			name = "Copy RttR data";
+			shellPath = /bin/bash;
+			shellScript = (
+				"\"$PROJECT_DIR/ios/xcode-copy-data.sh\"",
+				"",
+			);
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5041C4453090B2DA00403058 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		5041C4523090B2DA00403058 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		5041C45C3090B2DA00403058 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5041C4583090B2DA00403058 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5041C4483090B2DA00403058 /* RttR */;
+			targetProxy = 5041C4573090B2DA00403058 /* PBXContainerItemProxy */;
+		};
+		5041C4623090B2DA00403058 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5041C4483090B2DA00403058 /* RttR */;
+			targetProxy = 5041C4613090B2DA00403058 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5041C4663090B2DA00403058 /* Debug configuration for PBXProject "RttR" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = ZBM8YRLVYG;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5041C4673090B2DA00403058 /* Release configuration for PBXProject "RttR" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = ZBM8YRLVYG;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5041C4693090B2DA00403058 /* Debug configuration for PBXNativeTarget "RttR" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5041C4713090B2DA00403058 /* RttRApp.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = RttR;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZBM8YRLVYG;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RttR/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RttR;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Return to the Roots uses the local network to find and join LAN multiplayer games.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.maxot.RTTR;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5041C46A3090B2DA00403058 /* Release configuration for PBXNativeTarget "RttR" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5041C4713090B2DA00403058 /* RttRApp.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = RttR;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZBM8YRLVYG;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RttR/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RttR;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Return to the Roots uses the local network to find and join LAN multiplayer games.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.maxot.RTTR;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5041C46C3090B2DA00403058 /* Debug configuration for PBXNativeTarget "RttRTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZBM8YRLVYG;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.maxot.RTTRTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RttR.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RttR";
+			};
+			name = Debug;
+		};
+		5041C46D3090B2DA00403058 /* Release configuration for PBXNativeTarget "RttRTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZBM8YRLVYG;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.maxot.RTTRTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RttR.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RttR";
+			};
+			name = Release;
+		};
+		5041C46F3090B2DA00403058 /* Debug configuration for PBXNativeTarget "RttRUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZBM8YRLVYG;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.maxot.RTTRUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RttR;
+			};
+			name = Debug;
+		};
+		5041C4703090B2DA00403058 /* Release configuration for PBXNativeTarget "RttRUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZBM8YRLVYG;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.maxot.RTTRUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RttR;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5041C4443090B2DA00403058 /* Build configuration list for PBXProject "RttR" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5041C4663090B2DA00403058 /* Debug configuration for PBXProject "RttR" */,
+				5041C4673090B2DA00403058 /* Release configuration for PBXProject "RttR" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		5041C4683090B2DA00403058 /* Build configuration list for PBXNativeTarget "RttR" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5041C4693090B2DA00403058 /* Debug configuration for PBXNativeTarget "RttR" */,
+				5041C46A3090B2DA00403058 /* Release configuration for PBXNativeTarget "RttR" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		5041C46B3090B2DA00403058 /* Build configuration list for PBXNativeTarget "RttRTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5041C46C3090B2DA00403058 /* Debug configuration for PBXNativeTarget "RttRTests" */,
+				5041C46D3090B2DA00403058 /* Release configuration for PBXNativeTarget "RttRTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		5041C46E3090B2DA00403058 /* Build configuration list for PBXNativeTarget "RttRUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5041C46F3090B2DA00403058 /* Debug configuration for PBXNativeTarget "RttRUITests" */,
+				5041C4703090B2DA00403058 /* Release configuration for PBXNativeTarget "RttRUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5041C4413090B2DA00403058 /* Project object */;
+	validationLevel = 1;
+}

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
+    <device id="ipad10_9rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="EHf-IW-A2E">
+            <objects>
+                <viewController id="01J-lp-oVM" sceneMemberID="viewController">
+                    <view key="view" clipsSubviews="YES" contentMode="scaleToFill" id="Ze5-6b-2t3">
+                        <rect key="frame" x="0.0" y="0.0" width="820" height="1180"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="LaunchSplashBg" translatesAutoresizingMaskIntoConstraints="NO" id="spl-bg-img">
+                                <rect key="frame" x="0.0" y="0.0" width="820" height="1180"/>
+                            </imageView>
+                            <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="spl-sp-top">
+                                <rect key="frame" x="409" y="0.0" width="2" height="183"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="2" id="c-sptop-w"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="4" id="c-sptop-minh"/>
+                                </constraints>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="LaunchSplashLogo" translatesAutoresizingMaskIntoConstraints="NO" id="spl-logo-img">
+                                <rect key="frame" x="128" y="183" width="564" height="313"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="spl-logo-img" secondAttribute="height" multiplier="1128:626" id="c-logo-ar"/>
+                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="564" priority="950" id="c-logo-maxw"/>
+                                    <constraint firstAttribute="height" relation="lessThanOrEqual" constant="313" priority="950" id="c-logo-maxh">
+                                        <variation key="heightClass=compact" constant="168"/>
+                                    </constraint>
+                                </constraints>
+                            </imageView>
+                            <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="spl-sp-mid">
+                                <rect key="frame" x="409" y="496" width="2" height="183"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="2" id="c-spmid-w"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="4" id="c-spmid-minh"/>
+                                </constraints>
+                            </view>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="LaunchSplashVillage" translatesAutoresizingMaskIntoConstraints="NO" id="spl-vill-img">
+                                <rect key="frame" x="0.0" y="679" width="820" height="190"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="190" id="c-vill-h">
+                                        <variation key="heightClass=compact" constant="96"/>
+                                    </constraint>
+                                </constraints>
+                            </imageView>
+                            <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="spl-sp-bot">
+                                <rect key="frame" x="409" y="869" width="2" height="184"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="2" id="c-spbot-w"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="4" id="c-spbot-minh"/>
+                                </constraints>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="LaunchSplashFooter" translatesAutoresizingMaskIntoConstraints="NO" id="spl-foot-img">
+                                <rect key="frame" x="137" y="1053" width="545" height="91"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="spl-foot-img" secondAttribute="height" multiplier="1090:182" id="c-foot-ar"/>
+                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="545" priority="950" id="c-foot-maxw"/>
+                                    <constraint firstAttribute="height" relation="lessThanOrEqual" constant="91" priority="950" id="c-foot-maxh">
+                                        <variation key="heightClass=compact" constant="56"/>
+                                    </constraint>
+                                </constraints>
+                            </imageView>
+                            <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="spl-sp-end">
+                                <rect key="frame" x="409" y="1144" width="2" height="36"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="2" id="c-spend-w"/>
+                                    <constraint firstAttribute="height" constant="36" id="c-spend-h">
+                                        <variation key="heightClass=compact" constant="24"/>
+                                    </constraint>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" red="0.24313725490196078" green="0.10588235294117647" blue="0.019607843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="spl-bg-img" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="c-bg-top"/>
+                            <constraint firstItem="spl-bg-img" firstAttribute="bottom" secondItem="Ze5-6b-2t3" secondAttribute="bottom" id="c-bg-bot"/>
+                            <constraint firstItem="spl-bg-img" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="c-bg-lead"/>
+                            <constraint firstItem="spl-bg-img" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="trailing" id="c-bg-trail"/>
+
+                            <constraint firstItem="spl-sp-top" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="c-sptop-cx"/>
+                            <constraint firstItem="spl-sp-top" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="c-sptop-top"/>
+                            <constraint firstItem="spl-sp-top" firstAttribute="bottom" secondItem="spl-logo-img" secondAttribute="top" id="c-sptop-bot"/>
+
+                            <constraint firstItem="spl-logo-img" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="c-logo-cx"/>
+                            <constraint firstItem="spl-logo-img" firstAttribute="width" relation="lessThanOrEqual" secondItem="Ze5-6b-2t3" secondAttribute="width" constant="-32" priority="950" id="c-logo-limw"/>
+                            <constraint firstItem="spl-logo-img" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" constant="-32" priority="850" id="c-logo-prefw"/>
+
+                            <constraint firstItem="spl-sp-mid" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="c-spmid-cx"/>
+                            <constraint firstItem="spl-sp-mid" firstAttribute="top" secondItem="spl-logo-img" secondAttribute="bottom" id="c-spmid-top"/>
+                            <constraint firstItem="spl-sp-mid" firstAttribute="bottom" secondItem="spl-vill-img" secondAttribute="top" id="c-spmid-bot"/>
+                            <constraint firstItem="spl-sp-mid" firstAttribute="height" secondItem="spl-sp-top" secondAttribute="height" priority="750" id="c-spmid-eq"/>
+
+                            <constraint firstItem="spl-vill-img" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="c-vill-lead"/>
+                            <constraint firstItem="spl-vill-img" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="trailing" id="c-vill-trail"/>
+
+                            <constraint firstItem="spl-sp-bot" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="c-spbot-cx"/>
+                            <constraint firstItem="spl-sp-bot" firstAttribute="top" secondItem="spl-vill-img" secondAttribute="bottom" id="c-spbot-top"/>
+                            <constraint firstItem="spl-sp-bot" firstAttribute="bottom" secondItem="spl-foot-img" secondAttribute="top" id="c-spbot-bot"/>
+                            <constraint firstItem="spl-sp-bot" firstAttribute="height" secondItem="spl-sp-top" secondAttribute="height" priority="750" id="c-spbot-eq"/>
+
+                            <constraint firstItem="spl-foot-img" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="c-foot-cx"/>
+                            <constraint firstItem="spl-foot-img" firstAttribute="width" relation="lessThanOrEqual" secondItem="Ze5-6b-2t3" secondAttribute="width" constant="-32" priority="950" id="c-foot-limw"/>
+                            <constraint firstItem="spl-foot-img" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" constant="-32" priority="850" id="c-foot-prefw"/>
+
+                            <constraint firstItem="spl-sp-end" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="c-spend-cx"/>
+                            <constraint firstItem="spl-sp-end" firstAttribute="top" secondItem="spl-foot-img" secondAttribute="bottom" id="c-spend-top"/>
+                            <constraint firstItem="spl-sp-end" firstAttribute="bottom" secondItem="Ze5-6b-2t3" secondAttribute="bottom" id="c-spend-bot"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="LaunchSplashBg" width="800" height="800"/>
+        <image name="LaunchSplashFooter" width="545" height="91"/>
+        <image name="LaunchSplashLogo" width="564" height="313"/>
+        <image name="LaunchSplashVillage" width="800" height="136"/>
+    </resources>
+</document>

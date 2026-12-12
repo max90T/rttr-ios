@@ -1,0 +1,82 @@
+Activate and deactivate the audio session on a background queue instead of the main thread,
+which can block, and do not deactivate an inactive session before setting the category.
+
+--- a/src/audio/coreaudio/SDL_coreaudio.m	2026-10-28 13:05:15
++++ b/src/audio/coreaudio/SDL_coreaudio.m	2026-10-28 13:05:15
+@@ -293,6 +293,23 @@
+ 
+ static BOOL session_active = NO;
+ 
++/* Activating and deactivating the audio session can block on the main thread.
++   Do it on a serial background queue instead; starting an audio queue activates the session implicitly. */
++static void set_session_active_async(AVAudioSession *session, BOOL active)
++{
++    static dispatch_queue_t queue;
++    static dispatch_once_t once;
++    dispatch_once(&once, ^{
++        queue = dispatch_queue_create("org.libsdl.audio.session", DISPATCH_QUEUE_SERIAL);
++    });
++    dispatch_async(queue, ^{
++        NSError *err = nil;
++        if (![session setActive:active error:&err]) {
++            SDL_Log("Could not %s Audio Session: %s", active ? "activate" : "deactivate", err.description.UTF8String);
++        }
++    });
++}
++
+ static void pause_audio_devices(void)
+ {
+     int i;
+@@ -429,9 +447,11 @@
+         if ([session respondsToSelector:@selector(setCategory:mode:options:error:)]) {
+             if (![session.category isEqualToString:category] || session.categoryOptions != options) {
+                 /* Stop the current session so we don't interrupt other application audio */
+-                pause_audio_devices();
+-                [session setActive:NO error:nil];
+-                session_active = NO;
++                if (session_active) {
++                    pause_audio_devices();
++                    [session setActive:NO error:nil];
++                    session_active = NO;
++                }
+ 
+                 if (![session setCategory:category mode:mode options:options error:&err]) {
+                     NSString *desc = err.description;
+@@ -442,9 +462,11 @@
+         } else {
+             if (![session.category isEqualToString:category]) {
+                 /* Stop the current session so we don't interrupt other application audio */
+-                pause_audio_devices();
+-                [session setActive:NO error:nil];
+-                session_active = NO;
++                if (session_active) {
++                    pause_audio_devices();
++                    [session setActive:NO error:nil];
++                    session_active = NO;
++                }
+ 
+                 if (![session setCategory:category error:&err]) {
+                     NSString *desc = err.description;
+@@ -454,7 +476,12 @@
+             }
+         }
+ 
+-        if ((open_playback_devices || open_capture_devices) && !session_active) {
++        if ((open_playback_devices || open_capture_devices) && !session_active &&
++            category != AVAudioSessionCategoryPlayAndRecord) {
++            set_session_active_async(session, YES);
++            session_active = YES;
++            resume_audio_devices();
++        } else if ((open_playback_devices || open_capture_devices) && !session_active) {
+             if (![session setActive:YES error:&err]) {
+                 NSString *desc;
+                 if ([err code] == AVAudioSessionErrorCodeResourceNotAvailable &&
+@@ -470,7 +497,7 @@
+             resume_audio_devices();
+         } else if (!open_playback_devices && !open_capture_devices && session_active) {
+             pause_audio_devices();
+-            [session setActive:NO error:nil];
++            set_session_active_async(session, NO);
+             session_active = NO;
+         }
+ 

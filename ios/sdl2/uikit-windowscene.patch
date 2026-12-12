@@ -1,0 +1,47 @@
+Attach SDL windows to the active UIWindowScene.
+
+--- a/src/video/uikit/SDL_uikitwindow.m
++++ b/src/video/uikit/SDL_uikitwindow.m
+@@ -84,6 +84,24 @@
+ @end
+ 
+ 
++/* Scene-based apps only show windows that belong to a scene */
++static UIWindowScene *UIKit_GetWindowScene(void) API_AVAILABLE(ios(13.0), tvos(13.0))
++{
++    UIWindowScene *fallback = nil;
++    for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
++        if (![scene isKindOfClass:[UIWindowScene class]]) {
++            continue;
++        }
++        if (scene.activationState == UISceneActivationStateForegroundActive) {
++            return (UIWindowScene *)scene;
++        }
++        if (fallback == nil) {
++            fallback = (UIWindowScene *)scene;
++        }
++    }
++    return fallback;
++}
++
+ static int SetupWindowData(_THIS, SDL_Window *window, UIWindow *uiwindow, SDL_bool created)
+ {
+     SDL_VideoDisplay *display = SDL_GetDisplayForWindow(window);
+@@ -207,7 +225,16 @@
+ 
+         /* ignore the size user requested, and make a fullscreen window */
+         /* !!! FIXME: can we have a smaller view? */
+-        uiwindow = [[SDL_uikitwindow alloc] initWithFrame:data.uiscreen.bounds];
++        uiwindow = nil;
++        if (@available(iOS 13.0, tvOS 13.0, *)) {
++            UIWindowScene *scene = (data.uiscreen == [UIScreen mainScreen]) ? UIKit_GetWindowScene() : nil;
++            if (scene != nil) {
++                uiwindow = [[SDL_uikitwindow alloc] initWithWindowScene:scene];
++            }
++        }
++        if (uiwindow == nil) {
++            uiwindow = [[SDL_uikitwindow alloc] initWithFrame:data.uiscreen.bounds];
++        }
+ 
+         /* put the window on an external display if appropriate. */
+         if (data.uiscreen != [UIScreen mainScreen]) {

@@ -1,0 +1,24 @@
+Add the value 3 for SDL_HINT_IOS_HIDE_HOME_INDICATOR: auto-hide the home indicator and defer
+system gestures at the bottom edge only. The first swipe up there only shows the indicator, so
+buttons at the bottom of the game can be tapped without leaving the app by accident.
+
+--- a/src/video/uikit/SDL_uikitviewcontroller.m
++++ b/src/video/uikit/SDL_uikitviewcontroller.m
+@@ -247,7 +247,7 @@
+ - (BOOL)prefersHomeIndicatorAutoHidden
+ {
+     BOOL hidden = NO;
+-    if (self.homeIndicatorHidden == 1) {
++    if (self.homeIndicatorHidden == 1 || self.homeIndicatorHidden == 3) {
+         hidden = YES;
+     }
+     return hidden;
+@@ -258,6 +258,8 @@
+     if (self.homeIndicatorHidden >= 0) {
+         if (self.homeIndicatorHidden == 2) {
+             return UIRectEdgeAll;
++        } else if (self.homeIndicatorHidden == 3) {
++            return UIRectEdgeBottom;
+         } else {
+             return UIRectEdgeNone;
+         }

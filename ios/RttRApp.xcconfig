@@ -1,0 +1,28 @@
+// Base build settings of the RttR app target (RttR.xcodeproj). Links the game built by CMake/Ninja.
+
+IPHONEOS_DEPLOYMENT_TARGET = 26.0
+// All prebuilt libraries in deps/ and build/ are arm64 only
+ARCHS = arm64
+
+// The "Build RttR (CMake)" phase writes into build/ (outside of Xcode's sandbox for scripts)
+ENABLE_USER_SCRIPT_SANDBOXING = NO
+
+// SDL headers for RttR/Bridge/RttRLauncher.c (system paths: no warnings from SDL's headers)
+SYSTEM_HEADER_SEARCH_PATHS[sdk=iphonesimulator*] = $(inherited) "$(PROJECT_DIR)/deps/iphonesimulator/include/SDL2"
+SYSTEM_HEADER_SEARCH_PATHS[sdk=iphoneos*] = $(inherited) "$(PROJECT_DIR)/deps/iphoneos/include/SDL2"
+SWIFT_OBJC_BRIDGING_HEADER = RttR/Bridge/RttR-Bridging-Header.h
+
+// Static libraries and frameworks of s25client, written by ios/xcode-build-rttr.sh.
+// clang reads the response file (@file) at link time, so a changed library list needs no Xcode change.
+OTHER_LDFLAGS[sdk=iphonesimulator*] = $(inherited) -lc++ "@$(PROJECT_DIR)/build/ios-sim/rttr-link.rsp" $(RTTR_INSTALLER_LIBS_SIM)
+OTHER_LDFLAGS[sdk=iphoneos*] = $(inherited) -lc++ "@$(PROJECT_DIR)/build/ios-device/rttr-link.rsp" $(RTTR_INSTALLER_LIBS_DEVICE)
+
+// innoextract (unpacks the GOG installer, see ios/innoextract) and its liblzma, built by ios/build-deps.sh.
+// Boost filesystem/iostreams, zlib, bzip2 and iconv are already linked through rttr-link.rsp.
+RTTR_INSTALLER_LIBS_SIM = "$(PROJECT_DIR)/deps/iphonesimulator/lib/libinnoextract.a" "$(PROJECT_DIR)/deps/iphonesimulator/lib/liblzma.a"
+RTTR_INSTALLER_LIBS_DEVICE = "$(PROJECT_DIR)/deps/iphoneos/lib/libinnoextract.a" "$(PROJECT_DIR)/deps/iphoneos/lib/liblzma.a"
+
+// Info.plist: fullscreen game, all orientations (required for iPad apps without UIRequiresFullScreen)
+INFOPLIST_KEY_CFBundleDisplayName = RttR
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+INFOPLIST_KEY_UIStatusBarHidden = YES

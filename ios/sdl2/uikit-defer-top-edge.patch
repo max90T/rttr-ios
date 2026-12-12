@@ -1,0 +1,25 @@
+Add the value 4 for SDL_HINT_IOS_HIDE_HOME_INDICATOR: like 3 (auto-hide the home indicator), but system
+gestures are deferred at the bottom and the top edge. The first swipe down at the top edge (Notification
+Center, Control Center) is delivered to the app instead, so a window of the game can be dragged down from there.
+Applies after uikit-home-indicator-bottom-edge.patch.
+
+--- a/src/video/uikit/SDL_uikitviewcontroller.m
++++ b/src/video/uikit/SDL_uikitviewcontroller.m
+@@ -286,7 +286,7 @@
+ - (BOOL)prefersHomeIndicatorAutoHidden
+ {
+     BOOL hidden = NO;
+-    if (self.homeIndicatorHidden == 1 || self.homeIndicatorHidden == 3) {
++    if (self.homeIndicatorHidden == 1 || self.homeIndicatorHidden == 3 || self.homeIndicatorHidden == 4) {
+         hidden = YES;
+     }
+     return hidden;
+@@ -299,6 +299,8 @@
+             return UIRectEdgeAll;
+         } else if (self.homeIndicatorHidden == 3) {
+             return UIRectEdgeBottom;
++        } else if (self.homeIndicatorHidden == 4) {
++            return UIRectEdgeBottom | UIRectEdgeTop;
+         } else {
+             return UIRectEdgeNone;
+         }

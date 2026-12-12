@@ -1,0 +1,82 @@
+Deliver localized UTF-8 text from hardware keyboards via pressesBegan:withEvent:
+when SDL's hidden UITextField is not the active first responder, so keyboard
+shortcuts and typing in mouse-focused text fields work with the user's iPadOS
+keyboard layout without popping up the on-screen keyboard. Also skip activating
+SDL's hidden UITextField while a hardware keyboard is connected, avoiding UIKit
+text-input/RTI stalls on the main render loop.
+
+--- a/src/video/uikit/SDL_uikitview.m
++++ b/src/video/uikit/SDL_uikitview.m
+@@ -420,9 +420,7 @@
+             SDL_SendKeyboardKey(SDL_PRESSED, scancode);
+         }
+     }
+-    if (SDL_IsTextInputActive()) {
+-        [super pressesBegan:presses withEvent:event];
+-    }
++    [super pressesBegan:presses withEvent:event];
+ }
+ 
+ - (void)pressesEnded:(NSSet<UIPress *> *)presses withEvent:(UIPressesEvent *)event
+--- a/src/video/uikit/SDL_uikitviewcontroller.m
++++ b/src/video/uikit/SDL_uikitviewcontroller.m
+@@ -478,6 +478,10 @@
+ /* reveal onscreen virtual keyboard */
+ - (void)showKeyboard
+ {
++    if (SDL_HasGCKeyboard()) {
++        return;
++    }
++
+     textField.allowFirstResponder = YES;
+     if (keyboardVisible && [textField isFirstResponder]) {
+         return;
+@@ -519,6 +523,48 @@ static BOOL SDL_HasNonSDLFirstResponder(UIView *root, UIView *sdlField)
+     return NO;
+ }
+ 
++- (void)pressesBegan:(NSSet<UIPress *> *)presses withEvent:(UIPressesEvent *)event
++{
++#if !TARGET_OS_TV
++    if (@available(iOS 13.4, *)) {
++        if (![textField isFirstResponder] && !SDL_HasNonSDLFirstResponder(self.view, textField)) {
++            BOOL handled = NO;
++            for (UIPress *press in presses) {
++                UIKey *key = press.key;
++                if (!key) {
++                    continue;
++                }
++                if (key.modifierFlags & (UIKeyModifierControl | UIKeyModifierCommand)) {
++                    continue;
++                }
++                NSString *chars = key.characters;
++                if (chars.length == 0) {
++                    continue;
++                }
++                unichar first = [chars characterAtIndex:0];
++                if (first < 0x20 || first == 0x7F || (first >= 0xF700 && first <= 0xF8FF)) {
++                    continue;
++                }
++                const char *utf8 = [chars UTF8String];
++                if (utf8 && *utf8) {
++                    SDL_Event sdlEvent;
++                    SDL_zero(sdlEvent);
++                    sdlEvent.type = SDL_TEXTINPUT;
++                    sdlEvent.text.windowID = window ? window->id : 0;
++                    SDL_utf8strlcpy(sdlEvent.text.text, utf8, SDL_arraysize(sdlEvent.text.text));
++                    SDL_PushEvent(&sdlEvent);
++                    handled = YES;
++                }
++            }
++            if (handled) {
++                return;
++            }
++        }
++    }
++#endif
++    [super pressesBegan:presses withEvent:event];
++}
++
+ - (void)keyboardWillShow:(NSNotification *)notification
+ {
+     BOOL shouldStartTextInput = NO;

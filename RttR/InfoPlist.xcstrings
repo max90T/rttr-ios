@@ -1,0 +1,203 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "RttR"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "RttR"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots používá místní síť k vyhledávání a připojování k multiplayerovým hrám v síti LAN."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots nutzt das lokale Netzwerk, um LAN-Mehrspielerpartien zu finden und ihnen beizutreten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots uses the local network to find and join LAN multiplayer games."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots uses the local network to find and join LAN multiplayer games."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots usa la red local para buscar y unirse a partidas multijugador en red local."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots kasutab kohtvõrku LAN-mitmikmängude leidmiseks ja nendega liitumiseks."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots käyttää lähiverkkoa LAN-moninpelien etsimiseen ja niihin liittymiseen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots utilise le réseau local pour rechercher et rejoindre des parties multijoueurs en réseau local."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots משתמש ברשת המקומית כדי למצוא משחקים מרובי משתתפים ברשת המקומית ולהצטרף אליהם."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Return to the Roots a helyi hálózatot használja a helyi hálózati többjátékos játékok kereséséhez és a csatlakozáshoz."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots utilizza la rete locale per trovare e partecipare a partite multigiocatore in LAN."
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots იყენებს ლოკალურ ქსელს LAN მრავალმოთამაშიანი თამაშების მოსაძებნად და შესაერთებლად."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots는 로컬 네트워크를 사용하여 LAN 멀티플레이어 게임을 찾고 참가합니다."
+          }
+        },
+        "la" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots reti locali utitur ad ludos multorum lusorum in reti locali inveniendos et iungendos."
+          }
+        },
+        "lo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots ໃຊ້ເຄືອຂ່າຍທ້ອງຖິ່ນເພື່ອຊອກຫາ ແລະ ເຂົ້າຮ່ວມເກມຫຼາຍຄົນຜ່ານ LAN."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots naudoja vietinį tinklą LAN kelių žaidėjų žaidimams rasti ir prie jų prisijungti."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots bruker det lokale nettverket til å finne og bli med i flerspillerspill på LAN."
+          }
+        },
+        "nds" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots bruukt dat lokale Nettwark, üm LAN-Mehrspelerspelen to finnen un mittospelen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots gebruikt het lokale netwerk om LAN-multiplayerspellen te vinden en eraan deel te nemen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots korzysta z sieci lokalnej, aby wyszukiwać gry wieloosobowe w sieci LAN i do nich dołączać."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots utiliza a rede local para procurar e participar em jogos multijogador em rede local."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots usa a rede local para encontrar e entrar em partidas multijogador em LAN."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots использует локальную сеть для поиска сетевых игр по LAN и подключения к ним."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots používa miestnu sieť na vyhľadávanie a pripájanie sa k hrám pre viacerých hráčov v sieti LAN."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots uporablja lokalno omrežje za iskanje in pridružitev večigralskim igram v omrežju LAN."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots använder det lokala nätverket för att hitta och gå med i flerspelarspel via LAN."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots, yerel ağdaki (LAN) çok oyunculu oyunları bulmak ve bunlara katılmak için yerel ağı kullanır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the Roots 使用本地网络来查找并加入局域网多人游戏。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
